@@ -1,0 +1,6 @@
+{
+  "name": "Depthmark",
+  "description": "A clean creative dashboard to input keywords and generate, preview, compare, and shortlist name ideas for a 2D-to-3D image editing application.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

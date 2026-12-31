@@ -1,0 +1,118 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private profile document for a signed-in Google user in Parallax.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "StudioProject": {
+      "title": "StudioProject",
+      "description": "Compact cloud-saved 3D Studio preset/project configuration owned by a single user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "sourceLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "sampleId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "depthMode": {
+          "type": "string",
+          "enum": ["ai", "smart", "portrait", "landscape", "luminance"]
+        },
+        "viewMode": {
+          "type": "string",
+          "enum": ["depth-mesh", "solid", "clay", "points"]
+        },
+        "surfaceFinish": {
+          "type": "string",
+          "enum": ["original", "clay", "bronze", "obsidian"]
+        },
+        "backdrop": {
+          "type": "string",
+          "enum": ["dark", "studio", "light"]
+        },
+        "settings": {
+          "type": "object",
+          "description": "Numeric and boolean 3D sculpting, grading, transform, and lighting parameters."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "sourceLabel",
+        "depthMode",
+        "viewMode",
+        "surfaceFinish",
+        "backdrop",
+        "settings",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profiles indexed by Firebase Auth UID."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/StudioProject" },
+      "description": "User-owned cloud-saved 3D Studio editing presets and scenes."
+    }
+  }
+}
